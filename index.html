@@ -1,263 +1,113 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal portfolio website for a web development student.">
-    <title>Luka Mzhavanadze | Web Development Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07070e">
+<meta name="description" content="Explore Luka Mzhavanadze’s web development projects, IT support experience, credentials and competition results. Based in New York City.">
+<title>Luka Mzhavanadze | Web Development &amp; IT</title>
+<link rel="preload" href="title.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="orbit.webp" as="image">
+<link rel="stylesheet" href="styles.css">
+<script src="spider.js" defer></script>
+<script src="portfolio.js" defer></script>
 </head>
 <body>
-    <header class="site-header">
-        <nav class="navbar container" aria-label="Main navigation">
-            <a class="logo" href="#home">LM<span>.</span></a>
-            <div class="nav-links">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#experience">Experience</a>
-                <a href="#certifications">Certifications</a>
-                <a href="#contact">Contact</a>
-            </div>
-        </nav>
-    </header>
+<a class="skip" href="#projects">Skip to projects</a>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#home" aria-label="Luka Mzhavanadze home">LM<span>.</span></a>
+  <nav aria-label="Main" id="nav">
+   <a class="current" href="#home">Home</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#badges">Badges</a><a href="#recognition">Recognition</a>
+  </nav>
+  <button id="spiderToggle" type="button" role="switch" aria-label="Crawling spider" aria-checked="false">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="14" rx="4" ry="5" fill="currentColor"/><circle cx="12" cy="7" r="2.1"/><path d="M10 10 6 5V2m8 8 4-5V2M9 12 4 9 2 5m13 7 5-3 2-4M8 14 4 15 1 19m15-5 4 1 3 4M9 16l-3 3v3m9-6 3 3v3"/></svg><em>Spider</em> <span>Off</span><b aria-hidden="true"></b>
+</button>
+  <a class="button slim" href="#contact"><i data-icon="send"></i>Contact</a>
+  <button class="icon menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><i data-icon="menu"></i></button>
+ </div>
+</header>
+<main>
+<section id="home" class="hero">
+ <div class="art" aria-hidden="true"><img src="orbit.webp" alt="" fetchpriority="high"></div>
+ <canvas aria-hidden="true" id="stars"></canvas>
+ <div class="wrap intro">
+  <div class="hello"><span></span>Hello, I'm</div>
+  <h1>Luka<br><span>Mzhavanadze</span></h1>
+  <p>I'm a Computer Science student at Arizona State University building <strong>web apps</strong> and exploring <strong>AI</strong> and <strong>cybersecurity</strong>.</p>
+  <div class="actions">
+   <a class="button primary" href="#projects"><i data-icon="code"></i>View projects</a>
+   <button class="button ask" data-ask><i data-icon="spark"></i>Ask about me</button>
+  </div>
+  <div class="social"><a href="https://github.com/lmehavan" aria-label="GitHub profile" target="_blank" rel="noopener"><i data-icon="github"></i></a>
+  <a href="https://www.linkedin.com/in/luka-m-75269a20a/" aria-label="LinkedIn profile" target="_blank" rel="noopener"><i data-icon="linkedin"></i></a>
+  <span class="loc"><i data-icon="pin"></i>New York, NY</span></div>
+  <button class="motion icon" aria-label="Pause starfield" title="Pause starfield"><i data-icon="pause"></i></button>
+ </div>
+</section>
+<section id="projects" class="wrap block">
+ <div class="sectiontop"><h2>Featured projects</h2><button class="more" aria-expanded="false" aria-controls="extra">View all projects<i data-icon="plus"></i></button></div>
+ <div class="project-grid" id="featured"></div>
+ <article id="backpack-quest" class="quest"></article>
+ <div class="project-grid" id="extra" hidden></div>
+</section>
+<section id="experience" class="wrap block">
+ <div class="sectiontop"><h2>Experience</h2>
+ <div class="switch"><button aria-pressed="true" data-panel="work">Work</button><button aria-pressed="false" data-panel="education">Education</button></div></div>
+ <div id="work" class="timeline">
+  <article><div><h3>Starbucks</h3><div class="meta">New York, NY</div></div><div><h4>Barista</h4><p>I troubleshoot point-of-sale issues, resolve customer concerns and check inventory during busy shifts.</p></div><time>Apr – Nov 2025 · Jan 2026 – Present</time></article>
+  <article><div><h3>Starbucks</h3><div class="meta">New York, NY</div></div><div><h4>Shift Supervisor</h4><p>I assigned tasks, trained teammates and coordinated cash handling, inventory checks and store openings and closings.</p></div><time>Nov 2025 – Jan 2026</time></article>
+  <article><div><h3>Deluxe Photo / Visenta</h3><div class="meta">New York &amp; New Jersey</div></div><div><h4>Photographer &amp; Trainer</h4><p>I trained more than 40 photographers to use camera equipment, follow photography workflows and handle customer transactions.</p></div><time>Dec 2023 – Apr 2025</time></article>
+  <article><div><h3>Blue Sea Beach Bar</h3><div class="meta">Greece</div></div><div><h4>Server &amp; Trainer</h4><p>I started as a server assistant, handled beach rentals and went on to train new hires in service and payments.</p></div><time>Seasonal · 2021 – 2023</time></article>
+ </div>
+ <div id="education" class="timeline" hidden>
+  <article><h3>Arizona State University</h3><div><h4>B.S. in Computer Science</h4><p>Ira A. Fulton Schools of Engineering.</p></div><time>In progress</time></article>
+  <article><h3>Global Career Accelerator</h3><div><h4>Web Development for Everyone</h4><p>I built responsive websites and interactive JavaScript apps with REST APIs, browser storage and AI integration.</p></div><time>Aug – Dec 2026</time></article>
+ </div>
+ <details id="skills"><summary>Technical skills<i data-icon="plus"></i></summary><div class="skills">
+ <div><h4>Web development</h4><p>HTML, CSS, JavaScript, Bootstrap, REST APIs, Cloudflare Workers, OpenAI API, GitHub and VS Code</p></div>
+ <div><h4>IT &amp; security</h4><p>Technical support, Linux, hardware troubleshooting, networking, system administration and cybersecurity fundamentals</p></div>
+ <div><h4>Programming &amp; data</h4><p>Foundational Java, Python and SQL, Microsoft Office, Excel, data analysis, POS and inventory systems</p></div></div></details>
+</section>
+<section id="certifications" class="wrap block">
+ <div class="sectiontop"><h2>Certifications</h2></div>
+ <div class="filters" role="group" aria-label="Filter certificates by platform"></div>
+ <div id="credentials" aria-live="polite"></div>
+ <details><summary>Additional training &amp; languages<i data-icon="plus"></i></summary>
+ <div class="skills">
+ <div><h4>IT fundamentals</h4><p>LinkedIn Learning coursework in CompTIA ITF+ exam preparation, network administration, computer maintenance and service desk careers.</p></div>
+ <div><h4>Professional development</h4><p>Leadership Game completion certificate, Microsoft Office fundamentals, Word, Excel, PowerPoint and Outlook.</p></div>
+ <div><h4>Languages</h4><p>Georgian (native), English (B2, Duolingo English Test score of 110) and basic Greek.</p></div></div></details>
+</section>
+<section id="badges" class="wrap block">
+ <div class="sectiontop"><h2>Competition badges</h2></div>
+ <div id="badgeList"></div>
+</section>
+<section id="recognition" class="wrap block">
+ <div class="sectiontop"><h2>Recognition</h2></div>
+ <div id="awards">
+ <article><div class="rank"><i data-icon="cup"></i>Top 3 <span>finalist</span></div><h3>Wells Fargo</h3><p>Career Discovery Early Talent Competition</p><time>December 2026</time></article>
+ <article><div class="rank"><i data-icon="cup"></i>Top 10 <span>finalist</span></div><h3>CoBank</h3><p>Reimagine the Customer Experience</p><time>October 2026</time></article>
+ </div>
+</section>
+</main>
+<canvas id="crawler" aria-hidden="true" hidden></canvas>
 
-    <main>
-        <section id="home" class="hero-section">
-            <div class="container hero-content">
-                <div class="hero-text">
-                    <p class="eyebrow">Computer Science student</p>
-                    <h1>Luka Mzhavanadze</h1>
-                    <p class="hero-kicker">Computer Science Student | Building Skills in Software, IT &amp; Web Development</p>
-                    <p class="hero-description">I am studying Computer Science at Arizona State University, developing technical skills, and building projects as I work toward a career in technology.</p>
-                    <div class="hero-buttons">
-                        <a class="button button-primary" href="#projects">View my work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                        <a class="button button-secondary" href="#contact">Get in touch</a>
-                    </div>
-                </div>
-                <div class="hero-shape" aria-hidden="true">
-                    <div class="shape-card">
-                        <span class="shape-line"></span>
-                        <span class="shape-line short"></span>
-                        <span class="shape-dot"></span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="section section-light">
-            <div class="container about-grid">
-                <div>
-                    <p class="eyebrow">A little about me</p>
-                    <h2>Technology should help people.</h2>
-                </div>
-                <div class="about-copy">
-                    <p>I am studying Computer Science at Arizona State University and building skills in software development, web development, IT support, cybersecurity, technical troubleshooting, AI, and emerging technology.</p>
-                    <p>I enjoy solving technology problems and helping people understand technology. My customer-facing work has also strengthened my communication, teamwork, problem-solving, and customer service skills.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="skills" class="section section-dark">
-            <div class="container">
-                <p class="eyebrow eyebrow-light">Tools and strengths</p>
-                <h2>Skills I am building</h2>
-                <div class="skills-grid">
-                    <article class="skill-card">
-                        <i class="fa-brands fa-html5" aria-hidden="true"></i>
-                        <h3>Web / Development</h3>
-                        <p>HTML, CSS, GitHub, responsive web design, and beginner Python.</p>
-                    </article>
-                    <article class="skill-card">
-                        <i class="fa-brands fa-css3-alt" aria-hidden="true"></i>
-                        <h3>IT / Technical</h3>
-                        <p>IT support, hardware, operating systems, networking, Linux, and system administration fundamentals.</p>
-                    </article>
-                    <article class="skill-card">
-                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-                        <h3>Security Foundations</h3>
-                        <p>Network security, cybersecurity fundamentals, SQL fundamentals, and technical troubleshooting.</p>
-                    </article>
-                    <article class="skill-card">
-                        <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
-                        <h3>Productivity / Data</h3>
-                        <p>Microsoft Excel, Microsoft Office, data entry, and data analysis.</p>
-                    </article>
-                    <article class="skill-card">
-                        <i class="fa-solid fa-people-group" aria-hidden="true"></i>
-                        <h3>Professional</h3>
-                        <p>Customer service, problem solving, communication, teamwork, and generative AI.</p>
-                    </article>
-                    <article class="skill-card">
-                        <i class="fa-solid fa-list-check" aria-hidden="true"></i>
-                        <h3>Skill Tags</h3>
-                        <p class="skill-tags">HTML · CSS · GitHub · Python · Networking · Linux · SQL</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="section section-light">
-            <div class="container">
-                <div class="section-heading">
-                    <div>
-                        <p class="eyebrow">Learning in public</p>
-                        <h2>Projects</h2>
-                    </div>
-                    <p class="section-intro">A small collection of work from my Computer Science and web development coursework.</p>
-                </div>
-                <div class="projects-grid">
-                    <article class="project-card">
-                        <div class="project-number">01</div>
-                        <h3>Backpack Quest — Game Design Project</h3>
-                        <p>I designed and iterated on a playable game prototype centered around platforming, item collection, and progression. Players collect three backpacks to unlock the exit while navigating obstacles.</p>
-                        <p>Playtesting led to improved pacing, an NPC enemy, a starting sword, healing mechanics, and a more balanced challenge.</p>
-                        <div class="project-tags">Game Design · Prototyping · Playtesting · Iterative Design · User Feedback · Problem Solving</div>
-                    </article>
-                    <article class="project-card">
-                        <div class="project-number">02</div>
-                        <h3>Personal Portfolio Website</h3>
-                        <p>A responsive personal portfolio created with HTML and CSS for my web development coursework. I used AI as a development assistant, then refined and personalized the website.</p>
-                        <div class="project-tags">HTML · CSS · Responsive Design · GitHub · GitHub Pages · AI-Assisted Development</div>
-                    </article>
-                    <article class="project-card">
-                        <div class="project-number">03</div>
-                        <h3>More projects coming soon</h3>
-                        <p>I will continue adding projects as I progress through my Computer Science and web development coursework.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="experience" class="section section-light">
-            <div class="container">
-                <p class="eyebrow">Work experience</p>
-                <h2>Where I have worked</h2>
-                <div class="experience-list">
-                    <article class="experience-card">
-                        <div class="experience-marker">01</div>
-                        <div>
-                            <h3>Starbucks</h3>
-                            <p class="experience-role">Barista</p>
-                            <p>Customer service in a fast-paced environment, preparing beverages with quality and accuracy, handling questions, and working with a team while using store systems.</p>
-                        </div>
-                    </article>
-                    <article class="experience-card">
-                        <div class="experience-marker">02</div>
-                        <div>
-                            <h3>Deluxe Photo / Visenta</h3>
-                            <p class="experience-role">Photographer</p>
-                            <p>Worked with customers in a photography-focused environment, used photography equipment and technology, and balanced technical tasks with customer service.</p>
-                        </div>
-                    </article>
-                    <article class="experience-card">
-                        <div class="experience-marker">03</div>
-                        <div>
-                            <h3>Blue Sea Beach Bar</h3>
-                            <p class="experience-role">Waiter Assistant / Sunbed Rental</p>
-                            <p>Assisted customers in a busy hospitality environment, managed requests and rentals, and developed communication, organization, and customer service skills.</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="certifications" class="section section-dark">
-            <div class="container">
-                <p class="eyebrow eyebrow-light">Learning and training</p>
-                <h2>Certifications</h2>
-                <p class="section-note">Professional certificates and continuing education that support my technical and customer-focused development.</p>
-                <h3 class="certification-heading">Featured credentials</h3>
-                <div class="certifications-grid featured-certifications">
-                    <article class="certificate-card">
-                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-                        <h3>Google IT Support Professional Certificate</h3>
-                        <p>Google / Coursera<br>Completed: March 24, 2025</p>
-                        <p class="certificate-topics">Troubleshooting · Networking · Operating systems · System administration · IT security</p>
-                        <a class="text-link" href="https://coursera.org/verify/professional-cert/7RXKP7UC4J0R" target="_blank" rel="noopener noreferrer">View Credential <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </article>
-                    <article class="certificate-card">
-                        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
-                        <h3>Google Cybersecurity Professional Certificate</h3>
-                        <p>Google / Coursera<br>Completed: December 16, 2025</p>
-                        <p class="certificate-topics">Security foundations · Networks · Linux · SQL · Threats · SIEM · Detection and response</p>
-                        <a class="text-link" href="https://coursera.org/verify/professional-cert/9LIVOU5DJKIQ" target="_blank" rel="noopener noreferrer">View Credential <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </article>
-                    <article class="certificate-card">
-                        <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
-                        <h3>Dell Technologies Technical Customer Support Specialist</h3>
-                        <p>Dell Technologies / Coursera<br>Completed: April 8, 2025</p>
-                        <p class="certificate-topics">Hardware · Software · Networking · Cybersecurity · Troubleshooting · Technical service</p>
-                        <a class="text-link" href="https://coursera.org/verify/professional-cert/VB5CH626ZWCG" target="_blank" rel="noopener noreferrer">View Credential <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </article>
-                    <article class="certificate-card">
-                        <i class="fa-solid fa-comments" aria-hidden="true"></i>
-                        <h3>Zendesk Customer Service Professional Certificate</h3>
-                        <p>Zendesk / LinkedIn Learning<br>Completed: January 28, 2025</p>
-                        <p class="certificate-topics">Customer service · Troubleshooting · Relationship building</p>
-                    </article>
-                    <article class="certificate-card">
-                        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-                        <h3>Career Essentials in Generative AI</h3>
-                        <p>Microsoft and LinkedIn<br>Completed: January 24, 2025</p>
-                        <p class="certificate-topics">Artificial intelligence · Generative AI · Computer ethics</p>
-                    </article>
-                    <article class="certificate-card">
-                        <i class="fa-solid fa-file-excel" aria-hidden="true"></i>
-                        <h3>Mastering Data Analysis Using Microsoft Excel</h3>
-                        <p>Alison<br>Completed: December 17, 2024</p>
-                        <p class="certificate-topics">PivotTables · VLOOKUP · HLOOKUP · Goal Seek · Data analysis</p>
-                        <a class="text-link" href="https://alison.com/certification/check/d77c9fc9da" target="_blank" rel="noopener noreferrer">View Credential <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </article>
-                </div>
-                <div class="additional-training">
-                    <h3>Additional training</h3>
-                    <p><strong>Prepare for the CompTIA IT Fundamentals+ (ITF+) FC0-U61 Exam</strong> · LinkedIn Learning · Completed January 28, 2025</p>
-                    <p>Network administration · Network security</p>
-                    <p>CompTIA IT Fundamentals Cert Prep 1: Computer Basics, Hardware, and Operating Systems · Cert Prep 2: Files and Applications, Networking, and Security · Cert Prep 3: Computer Maintenance and Troubleshooting, Databases, and Programming</p>
-                    <p>Learning Office 2024: Word, Excel, PowerPoint, and Outlook · Microsoft Office: First Steps · IT Service Desk Careers and Certifications · Data Entry Tools and Techniques</p>
-                    <a class="text-link" href="https://alison.com/certification/check/7afe3f72a7" target="_blank" rel="noopener noreferrer">View Data Entry Credential <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                </div>
-                <div class="development-cards">
-                    <article>
-                        <h3>Duolingo English Test</h3>
-                        <p>CEFR B2 — Upper Intermediate · Overall Score: 110</p>
-                    </article>
-                    <article>
-                        <h3>Leadership Game</h3>
-                        <p>Certificate of Completion · Leadership development</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="contact-section">
-            <div class="container contact-content">
-                <div>
-                    <p class="eyebrow">Have a question?</p>
-                    <h2>Let's connect.</h2>
-                </div>
-                <div class="contact-details">
-                    <p>I am open to connecting about technology, IT support, software development, and web development.</p>
-                    <div class="contact-links">
-                        <a class="contact-placeholder" href="https://github.com/lmehavan" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-                        <a class="contact-placeholder" href="https://www.linkedin.com/in/luka-m-75269a20a/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container footer-content">
-            <p>&copy; 2026 Luka Mzhavanadze. Built while learning.</p>
-            <a href="#home">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
-        </div>
-    </footer>
-</body>
-</html>
+<footer id="contact"><div class="wrap">
+ <h2>Let’s connect.</h2><p>I’m interested in web development, technical support and cybersecurity opportunities.</p>
+ <div class="actions"><a class="primary button" href="https://www.linkedin.com/in/luka-m-75269a20a/" target="_blank" rel="noopener"><i data-icon="linkedin"></i>LinkedIn</a><a class="button" href="https://github.com/lmehavan" target="_blank" rel="noopener"><i data-icon="github"></i>GitHub</a><button class="button ask" data-ask><i data-icon="spark"></i>Ask about me</button></div>
+ <div class="bottom"><span>© 2026 Luka Mzhavanadze</span><a href="#home">Back to top</a></div></div></footer>
+<dialog id="gallery" aria-label="Backpack Quest concept art">
+ <button class="close icon" aria-label="Close gallery"><i data-icon="close"></i></button>
+ <img id="fullShot" alt="">
+ <div class="controls"><button class="icon" aria-label="Previous illustration">←</button><div aria-live="polite" id="caption"></div><button class="icon" aria-label="Next illustration">→</button></div>
+</dialog>
+<dialog id="project" aria-labelledby="projectTitle"><button class="close icon" aria-label="Close project"><i data-icon="close"></i></button><div id="case"></div></dialog>
+<dialog id="chat" aria-labelledby="chatTitle">
+ <div class="chatbar"><i data-icon="spark"></i><h3 id="chatTitle">Ask about Luka</h3><button class="close icon" aria-label="Close chat"><i data-icon="close"></i></button></div>
+ <div class="chatbody"><div id="messages" role="log" aria-live="polite"><p>I’m Luka’s portfolio guide. What would you like to know about his work?</p></div>
+ <div class="prompts"><button>What has Luka built?</button><button>What are his strongest skills?</button><button>Which awards has he earned?</button><button>How can I contact him?</button></div></div>
+ <form><input required maxlength="300" autocomplete="off" aria-label="Question about Luka" placeholder="Ask about Luka’s work…" name="question"><button class="icon" aria-label="Send question"><i data-icon="send"></i></button></form>
+ <small>Answers come from this portfolio. Chats stay on your device.</small>
+</dialog>
+</body></html>
