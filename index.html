@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#07070e">
 <meta name="description" content="Explore Luka Mzhavanadze’s web development projects, IT support experience, credentials and competition results. Based in New York City.">
 <title>Luka Mzhavanadze | Web Development &amp; IT</title>
-<link rel="preload" href="title.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="orbit.webp" as="image">
-<link rel="stylesheet" href="portfolio-space.css">
-<script src="spider.js" defer></script>
-<script src="portfolio.js" defer></script>
+<link rel="preload" href="nyc-night.webp" as="image">
+<link rel="preload" href="barista.webp" as="image">
+<link rel="preload" href="luka-cutout.png" as="image">
+<link rel="stylesheet" href="portfolio-space.css?v=nyc1">
+<script src="portfolio.js?v=nyc1" defer></script>
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
@@ -18,51 +18,91 @@
  <div class="wrap bar">
   <a class="logo" href="#home" aria-label="Luka Mzhavanadze home">LM<span>.</span></a>
   <nav aria-label="Main" id="nav">
-   <a class="current" href="#home">Home</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#badges">Badges</a><a href="#recognition">Recognition</a>
+   <a class="current" href="#home">Home</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#badges">Badges</a>
   </nav>
-  <button id="spiderToggle" type="button" role="switch" aria-label="Crawling spider" aria-checked="false">
-<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="14" rx="4" ry="5" fill="currentColor"/><circle cx="12" cy="7" r="2.1"/><path d="M10 10 6 5V2m8 8 4-5V2M9 12 4 9 2 5m13 7 5-3 2-4M8 14 4 15 1 19m15-5 4 1 3 4M9 16l-3 3v3m9-6 3 3v3"/></svg><em>Spider</em> <span>Off</span><b aria-hidden="true"></b>
-</button>
   <a class="button slim" href="#contact"><i data-icon="send"></i>Contact</a>
   <button class="icon menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><i data-icon="menu"></i></button>
  </div>
 </header>
 <main>
 <section id="home" class="hero">
- <div class="art" aria-hidden="true"><img src="orbit.webp" alt="" fetchpriority="high"></div>
  <canvas aria-hidden="true" id="stars"></canvas>
  <div class="wrap intro">
-  <div class="hello"><span></span>Hello, I'm</div>
-  <h1>Luka<br><span>Mzhavanadze</span></h1>
-  <p>I'm a Computer Science student at Arizona State University building <strong>web apps</strong> and exploring <strong>AI</strong> and <strong>cybersecurity</strong>.</p>
-  <div class="actions">
-   <a class="button primary" href="#projects"><i data-icon="code"></i>View projects</a>
-   <button class="button ask" data-ask><i data-icon="spark"></i>Ask about me</button>
-  </div>
-  <div class="social"><a href="https://github.com/lmehavan" aria-label="GitHub profile" target="_blank" rel="noopener"><i data-icon="github"></i></a>
+  <div class="bio">
+   <div class="day">
+    <div class="pixel-scene" id="pixelScene">
+     <img width="1210" height="526" src="barista.webp" alt="Pixel art of Luka pouring milk into a latte at the coffee counter." fetchpriority="high">
+     <img width="1210" height="526" src="study.webp" alt="Pixel art of Luka studying on his MacBook under a desk lamp." hidden>
+     <img width="1210" height="526" src="ai.webp" alt="Pixel art of Luka reaching out to a little robot beside a glowing neural network." hidden>
+     <img width="1210" height="526" src="developer.webp" alt="Pixel art of Luka coding at a colorful keyboard with a rubber duck by his monitor." hidden>
+     <img width="1210" height="526" src="cybersecurity.webp" alt="Pixel art of Luka checking a server with a glowing padlock on his monitor." hidden>
+     <img width="1210" height="526" src="photographer.webp" alt="Pixel art of Luka holding his camera beside lenses and sunset photos." hidden>
+     <img width="1210" height="526" src="waiter.webp" alt="Pixel art of Luka serving dinner with a silver cloche and a slice of strawberry cake." hidden>
+     <canvas width="340" height="148" aria-hidden="true"></canvas>
+    </div>
+    <div class="scene-buttons" role="group" aria-label="Choose a pixel scene">
+     <button type="button" aria-controls="pixelScene" aria-pressed="true" aria-label="Barista" data-scene="barista"><i data-icon="coffee"></i><span>Barista</span></button>
+     <button type="button" aria-controls="pixelScene" aria-pressed="false" aria-label="Student" data-scene="study"><i data-icon="laptop"></i><span>Student</span></button>
+     <button type="button" aria-controls="pixelScene" aria-pressed="false" aria-label="AI" data-scene="ai"><i data-icon="bot"></i><span>AI</span></button>
+     <button type="button" aria-controls="pixelScene" aria-pressed="false" aria-label="Web Developer" data-scene="developer"><i data-icon="code"></i><span>Web Developer</span></button>
+     <button type="button" aria-controls="pixelScene" aria-pressed="false" aria-label="Cybersecurity" data-scene="cybersecurity"><i data-icon="shield"></i><span>Cybersecurity</span></button>
+     <button type="button" aria-controls="pixelScene" aria-pressed="false" aria-label="Photographer" data-scene="photographer"><i data-icon="camera"></i><span>Photographer</span></button>
+     <button type="button" aria-controls="pixelScene" aria-pressed="false" aria-label="Waiter" data-scene="waiter"><i data-icon="tray"></i><span>Waiter</span></button>
+    </div>
+   </div>
+   <h1>Luka <span>Mzhavanadze</span></h1>
+   <p>I’m a Computer Science student at Arizona State University building <strong>web apps</strong> and exploring <strong>AI</strong> and <strong>cybersecurity</strong>.</p>
+   <div class="actions">
+    <a class="button primary" href="#projects"><i data-icon="code"></i>View projects</a>
+    <button class="button ask" data-ask><i data-icon="spark"></i>Ask about me</button>
+   </div>
+   <div class="social"><a href="https://github.com/lmehavan" aria-label="GitHub profile" target="_blank" rel="noopener"><i data-icon="github"></i></a>
   <a href="https://www.linkedin.com/in/luka-m-75269a20a/" aria-label="LinkedIn profile" target="_blank" rel="noopener"><i data-icon="linkedin"></i></a>
   <span class="loc"><i data-icon="pin"></i>New York, NY</span></div>
-  <button class="motion icon" aria-label="Pause starfield" title="Pause starfield"><i data-icon="pause"></i></button>
+  </div>
+  <div class="space">
+   <div class="id-rig">
+    <div class="lanyard" aria-hidden="true"><span>✦　 LM　 ✦　 LM　 ✦　 LM　 ✦</span><b></b></div>
+    <button id="idCard" type="button" aria-label="Enlarge Luka’s portfolio ID" aria-haspopup="dialog" aria-describedby="cardHelp">
+     <span class="pass">
+      <span class="pass-top"><span class="monogram">LM<span>.</span></span>Portfolio ID
+       <svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25">
+        <circle cx="14" cy="14" r="11.5"/><ellipse cx="14" cy="14" rx="6" ry="11.5"/><path d="M2.5 14h23M14 2.5v23M4 8q10 4 20 0M4 20q10-4 20 0"/>
+       </svg>
+      </span>
+      <span class="pass-main">
+       <span class="portrait"><img src="luka-cutout.png" draggable="false" alt="Luka Mzhavanadze"></span>
+       <span class="pass-info"><strong>Luka<br>Mzhavanadze</strong>Computer Science<br>Arizona State University</span>
+      </span>
+      <span class="pass-bottom"><span class="barcode"></span>LM–2026–01<span class="pass-star">✦</span></span>
+     </span>
+    </button>
+   </div>
+   <button id="idEnlarge" aria-haspopup="dialog" type="button"><i data-icon="expand"></i>Enlarge ID</button>
+   <span id="cardHelp" hidden>Drag the card or use the arrow keys to swing it. Press Enter to enlarge.</span>
+  </div>
+  <button class="motion icon" aria-label="Pause animations" title="Pause animations"><i data-icon="pause"></i></button>
  </div>
 </section>
 <section id="projects" class="wrap block">
- <div class="sectiontop"><h2>Featured projects</h2><button class="more" aria-expanded="false" aria-controls="extra">View all projects<i data-icon="plus"></i></button></div>
- <div class="project-grid" id="featured"></div>
- <article id="backpack-quest" class="quest"></article>
- <div class="project-grid" id="extra" hidden></div>
+ <div class="sectiontop"><h2>Featured projects</h2><button type="button" class="more" aria-expanded="false" aria-controls="projectFilters featured">View all projects<i data-icon="plus"></i></button></div>
+ <div id="projectFilters" class="project-filters" role="group" aria-label="Filter projects by focus" hidden></div>
+ <div class="project-grid" id="featured">
+  <article id="backpack-quest" class="project"></article>
+ </div>
 </section>
 <section id="experience" class="wrap block">
  <div class="sectiontop"><h2>Experience</h2>
  <div class="switch"><button aria-pressed="true" data-panel="work">Work</button><button aria-pressed="false" data-panel="education">Education</button></div></div>
  <div id="work" class="timeline">
-  <article><div><h3>Starbucks</h3><div class="meta">New York, NY</div></div><div><h4>Barista</h4><p>I troubleshoot point-of-sale issues, resolve customer concerns and check inventory during busy shifts.</p></div><time>Apr – Nov 2025 · Jan 2026 – Present</time></article>
-  <article><div><h3>Starbucks</h3><div class="meta">New York, NY</div></div><div><h4>Shift Supervisor</h4><p>I assigned tasks, trained teammates and coordinated cash handling, inventory checks and store openings and closings.</p></div><time>Nov 2025 – Jan 2026</time></article>
-  <article><div><h3>Deluxe Photo / Visenta</h3><div class="meta">New York &amp; New Jersey</div></div><div><h4>Photographer &amp; Trainer</h4><p>I trained more than 40 photographers to use camera equipment, follow photography workflows and handle customer transactions.</p></div><time>Dec 2023 – Apr 2025</time></article>
+  <article><div><h3><img class="org-icon" src="starbucks.png" alt="">Starbucks</h3><div class="meta">New York, NY</div></div><div><h4>Barista</h4><p>I troubleshoot point-of-sale issues, resolve customer concerns and check inventory during busy shifts.</p></div><time>Apr – Nov 2025 · Jan 2026 – Present</time></article>
+  <article><div><h3><img class="org-icon" src="starbucks.png" alt="">Starbucks</h3><div class="meta">New York, NY</div></div><div><h4>Shift Supervisor</h4><p>I assigned tasks, trained teammates and coordinated cash handling, inventory checks and store openings and closings.</p></div><time>Nov 2025 – Jan 2026</time></article>
+  <article><div><h3><img class="org-icon" src="deluxe.png" alt="">Deluxe Photo / Visenta</h3><div class="meta">New York &amp; New Jersey</div></div><div><h4>Photographer &amp; Trainer</h4><p>I trained more than 40 photographers to use camera equipment, follow photography workflows and handle customer transactions.</p></div><time>Dec 2023 – Apr 2025</time></article>
   <article><div><h3>Blue Sea Beach Bar</h3><div class="meta">Greece</div></div><div><h4>Server &amp; Trainer</h4><p>I started as a server assistant, handled beach rentals and went on to train new hires in service and payments.</p></div><time>Seasonal · 2021 – 2023</time></article>
  </div>
  <div id="education" class="timeline" hidden>
-  <article><h3>Arizona State University</h3><div><h4>B.S. in Computer Science</h4><p>Ira A. Fulton Schools of Engineering.</p></div><time>In progress</time></article>
-  <article><h3>Global Career Accelerator</h3><div><h4>Web Development for Everyone</h4><p>I built responsive websites and interactive JavaScript apps with REST APIs, browser storage and AI integration.</p></div><time>Aug – Dec 2026</time></article>
+  <article><h3><img class="org-icon" src="asu.png" alt="">Arizona State University</h3><div><h4>B.S. in Computer Science</h4><p>Ira A. Fulton Schools of Engineering.</p></div><time>In progress</time></article>
+  <article><h3><img class="org-icon" src="gca.png" alt="">Global Career Accelerator</h3><div><h4>Web Development for Everyone</h4><p>I built responsive websites and interactive JavaScript apps with REST APIs, browser storage and AI integration.</p></div><time>Aug – Dec 2026</time></article>
  </div>
  <details id="skills"><summary>Technical skills<i data-icon="plus"></i></summary><div class="skills">
  <div><h4>Web development</h4><p>HTML, CSS, JavaScript, Bootstrap, REST APIs, Cloudflare Workers, OpenAI API, GitHub and VS Code</p></div>
@@ -70,8 +110,8 @@
  <div><h4>Programming &amp; data</h4><p>Foundational Java, Python and SQL, Microsoft Office, Excel, data analysis, POS and inventory systems</p></div></div></details>
 </section>
 <section id="certifications" class="wrap block">
- <div class="sectiontop"><h2>Certifications</h2></div>
- <div class="filters" role="group" aria-label="Filter certificates by platform"></div>
+ <div class="sectiontop"><h2>Certifications</h2><button type="button" class="more" aria-expanded="false" aria-controls="certFilters credentials">View all certificates<i data-icon="plus"></i></button></div>
+ <div id="certFilters" class="filters" role="group" aria-label="Filter certificates by platform" hidden></div>
  <div id="credentials" aria-live="polite"></div>
  <details><summary>Additional training &amp; languages<i data-icon="plus"></i></summary>
  <div class="skills">
@@ -80,23 +120,18 @@
  <div><h4>Languages</h4><p>Georgian (native), English (B2, Duolingo English Test score of 110) and basic Greek.</p></div></div></details>
 </section>
 <section id="badges" class="wrap block">
- <div class="sectiontop"><h2>Competition badges</h2></div>
- <div id="badgeList"></div>
-</section>
-<section id="recognition" class="wrap block">
- <div class="sectiontop"><h2>Recognition</h2></div>
- <div id="awards">
- <article><div class="rank"><i data-icon="cup"></i>Top 3 <span>finalist</span></div><h3>Wells Fargo</h3><p>Career Discovery Early Talent Competition</p><time>December 2026</time></article>
- <article><div class="rank"><i data-icon="cup"></i>Top 10 <span>finalist</span></div><h3>CoBank</h3><p>Reimagine the Customer Experience</p><time>October 2026</time></article>
- </div>
+ <div class="sectiontop"><h2>Digital badges</h2><button type="button" class="more" aria-expanded="false" aria-controls="badgeList">View all badges<i data-icon="plus"></i></button></div>
+ <div id="badgeList" aria-live="polite"></div>
 </section>
 </main>
-<canvas id="crawler" aria-hidden="true" hidden></canvas>
 
 <footer id="contact"><div class="wrap">
  <h2>Let’s connect.</h2><p>I’m interested in web development, technical support and cybersecurity opportunities.</p>
  <div class="actions"><a class="primary button" href="https://www.linkedin.com/in/luka-m-75269a20a/" target="_blank" rel="noopener"><i data-icon="linkedin"></i>LinkedIn</a><a class="button" href="https://github.com/lmehavan" target="_blank" rel="noopener"><i data-icon="github"></i>GitHub</a><button class="button ask" data-ask><i data-icon="spark"></i>Ask about me</button></div>
  <div class="bottom"><span>© 2026 Luka Mzhavanadze</span><a href="#home">Back to top</a></div></div></footer>
+<dialog id="idDialog" aria-label="Luka’s portfolio ID">
+ <button class="close icon" aria-label="Close enlarged ID"><i data-icon="close"></i></button>
+</dialog>
 <dialog id="gallery" aria-label="Backpack Quest concept art">
  <button class="close icon" aria-label="Close gallery"><i data-icon="close"></i></button>
  <img id="fullShot" alt="">
@@ -104,10 +139,11 @@
 </dialog>
 <dialog id="project" aria-labelledby="projectTitle"><button class="close icon" aria-label="Close project"><i data-icon="close"></i></button><div id="case"></div></dialog>
 <dialog id="chat" aria-labelledby="chatTitle">
- <div class="chatbar"><i data-icon="spark"></i><h3 id="chatTitle">Ask about Luka</h3><button class="close icon" aria-label="Close chat"><i data-icon="close"></i></button></div>
+ <div class="chatbar"><span class="guide-face" aria-hidden="true"></span><h3 id="chatTitle">Ask about Luka</h3><button class="close icon" aria-label="Close chat"><i data-icon="close"></i></button></div>
  <div class="chatbody"><div id="messages" role="log" aria-live="polite"><p>I’m Luka’s portfolio guide. What would you like to know about his work?</p></div>
  <div class="prompts"><button>What has Luka built?</button><button>What are his strongest skills?</button><button>Which awards has he earned?</button><button>How can I contact him?</button></div></div>
- <form><input required maxlength="300" autocomplete="off" aria-label="Question about Luka" placeholder="Ask about Luka’s work…" name="question"><button class="icon" aria-label="Send question"><i data-icon="send"></i></button></form>
- <small>Answers come from this portfolio. Chats stay on your device.</small>
+ <form><input required maxlength="300" autocomplete="off" aria-label="Question about Luka" placeholder="Ask about Luka’s work…" id="question"><button class="icon" aria-label="Send question"><i data-icon="send"></i></button></form>
+ <small>This guide matches keywords on your device. Your questions stay private.</small>
+ <a class="art-credit" href="https://www.metmuseum.org/art/collection/search/248142" target="_blank" rel="noopener">Guide portrait · The Met, public domain ↗</a>
 </dialog>
 </body></html>
