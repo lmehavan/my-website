@@ -85,6 +85,50 @@ button[aria-pressed=true],.prompts button:hover,.switch button:hover,.filters bu
 .timeline p,.skills p,.meta{margin-top:5px}
 .meta,time{font-size:.92rem}
 time{color:#bfb7d6;text-align:right}
+/* Work portraits reuse the transparent scenes from the homepage. */
+#work article{
+ display:grid;align-items:center;gap:clamp(18px,2.2vw,36px);padding:22px 0;
+ grid-template-columns:clamp(112px,10vw,144px) minmax(266px,1fr) 1.85fr 165px;
+ border-top:1px solid var(--line)
+}
+#work .employer{color:var(--accent);font-weight:700;margin-top:5px}
+#work .meta{margin-top:1px}
+#work .dates{font-size:.92rem;color:#bfb7d6;text-align:right;font-variant-numeric:tabular-nums}
+.mini{
+ position:relative;display:block;aspect-ratio:1.25;isolation:isolate;pointer-events:none;
+ background:radial-gradient(ellipse,#7843c43b,transparent 72%)
+}
+.mini img{
+ position:absolute;top:0;left:50%;transform:translateX(-50%);
+ width:auto;height:105%;transition:translate .22s ease
+}
+.mini.barista img{transform:translateX(-47%);clip-path:polygon(31% 0,64% 0,62% 52%,62% 88%,60% 91%,51% 91%,49% 92%,44% 92%,42% 90%,38% 90%,38% 80%,30% 76%,30% 61%,34% 54%)}
+.mini.photographer img{clip-path:polygon(33% 0,65% 0,65% 92%,51% 95%,35% 92%,35% 81%,33% 81%)}
+.mini.server img{transform:translateX(-40%);clip-path:polygon(13% 0,63% 0,62% 58%,61.5% 88%,60% 89%,60% 97%,51% 97%,51% 91%,40% 90%,40% 89%,27% 89%,27% 76%,13% 70%)}
+.mini.developer img{transform:translateX(-49%);clip-path:polygon(32% 0,65% 0,65% 85%,62% 85%,62% 93%,33% 93%,33% 86%,32% 85%)}
+.mini::before,.mini::after{
+ content:"";position:absolute;top:17%;left:5%;width:3px;height:3px;background:currentColor;
+ color:var(--gold);box-shadow:0 -3px,0 3px,3px 0,-3px 0;transition:scale .22s ease
+}
+.mini::after{left:91%;top:38%;scale:.65;color:var(--accent)}
+.mini.server::after{left:96%;top:53%}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #work article:hover .mini img{translate:0 -4px}
+ #work article:hover .mini::after{scale:1.15}
+}
+@media(max-width:1100px){
+ #work article{grid-template-columns:116px 1fr auto;gap:10px 22px}
+ #work .mini{grid-row:1/3}
+ #work p{grid-column:2/-1}
+ #work .dates{grid-column:3;grid-row:1}
+}
+@media(max-width:700px){
+ #work article{grid-template-columns:clamp(86px,25vw,112px) 1fr;gap:4px 14px}
+ #work h3{font-size:1.18rem}
+ #work .employer{font-size:.95rem}
+ #work .dates{grid-column:2;grid-row:2;text-align:left;font-size:.86rem}
+ #work p{grid-column:1/-1;margin-top:10px}
+}
 h4{font-weight:700;font-size:1.07rem}
 details{margin-top:24px;border-top:1px solid var(--line);padding-top:22px}
 summary{font-weight:700;font-size:1.1rem;list-style:none}
