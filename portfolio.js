@@ -1,8 +1,5 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const glyph = {
- bot:'M12 7V3H9M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM3 12H1v3h2m18-3h2v3h-2M8 12v2m8-2v2m-6 3h4',
- shield:'M12 2c2 2 6 3 8 3v6q0 7-8 11-8-4-8-11V5q4 0 8-3ZM8.5 12l2.5 2.5 4.5-5',
- laptop:'M4 17V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11M2 17h20v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM10 10l-2 2 2 2m4-4 2 2-2 2',
  expand:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
  download:'M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
  menu:'M3 6h18M3 12h18M3 18h18', close:'M5 5l14 14M5 19 19 5',plus:'M4 12h16M12 4v16',minus:'M4 12h16',
@@ -71,7 +68,7 @@ const projects=[
  {
   name:'Personal Portfolio', cover:'c5', repo:'my-website',
   desc:'Explore my work against a pixel-art New York skyline.',
-  detail:'I used AI assistance to develop this GitHub Pages portfolio. Visitors can switch between three pixel scenes, drag the ID card and ask a local guide about the projects.',
+  detail:'I used AI assistance to develop this GitHub Pages portfolio. Visitors can pause the animated skyline, drag the ID card and ask a local guide about the projects.',
   stack:['HTML','CSS','JavaScript'], keywords:'site skyline website pixel portfolio design built'
  },
  {
@@ -155,7 +152,7 @@ const certs=[
  ['AI Professional Skills Certification',gca,'Dec 2026','Web & AI',certURL+'667559e7-6cd3-4610-b529-d7c7674e74e0'],
  ['Intercultural Skills Certification',gca,'Dec 2026','Professional',certURL+'b0c022d7-0416-4747-ae76-cc7448c5ae2e'],
  ['Web Development Certification',gca,'Oct 2026','Web & AI',certURL+'2f36b734-4d91-40eb-b8f4-2fd01e832f85'],
- ['Cybersecurity Professional Certificate','Google · Coursera','Dec 2025','IT & security',coursera+'9LIVOU5DJKIQ'],
+ ['Cybersecurity Professional Certificate','Google · Coursera','Dec 2025','IT & security',coursera+'9LIVOU5DJKIQ','cybersecurity'],
  ['IT Support Professional Certificate','Google · Coursera','Mar 2025','IT & security',coursera+'7RXKP7UC4J0R'],
  ['Technical Customer Support Specialist','Dell Technologies · Coursera','Apr 2025','IT & security',coursera+'VB5CH626ZWCG'],
  ['Customer Service Professional Certificate','Zendesk · LinkedIn Learning','Jan 2025','Professional'],
@@ -185,8 +182,13 @@ function badgeCard({name,image,issuer,date,url,result,event}){
   ${distinction}
  </article>`;
 }
-function row([name,issuer,date,category,link,label],symbol){
- return '<article class="row">'+(issuer.includes('Global Career Accelerator')?'<img class="row-brand" src="gca.png" alt="">':issuer.includes('Coursera')?'<img class="row-brand" src="coursera.png" alt="">':issuer.includes('LinkedIn')?'<img class="row-brand" src="linkedin.png" alt="">':issuer.includes('Alison')?'<img class="row-brand" src="alison.png" alt="">':issuer.includes('NYC')?'<img class="row-brand" src="nyc.png" alt="">':icon(symbol))+'<div><h3>'+name+'</h3><p class="meta">'+issuer+(date?' · '+date:'')+'</p></div>'+(link?'<a class="proof" aria-label="'+(label||'View credential')+' for '+name+'" href="'+link+'" target="_blank" rel="noopener">'+icon('link')+(label||'View credential')+'</a>':'')+'</article>';
+function row([name,issuer,date,category,link,portrait],symbol){
+ const brand=issuer===gca?'gca':issuer.includes('Coursera')?'coursera':issuer.includes('LinkedIn')?'linkedin':issuer.includes('Alison')?'alison':issuer.includes('NYC')?'nyc':null;
+ const logo=brand?'<img class="row-brand" src="'+brand+'.png" alt="">':icon(symbol);
+ const mini=portrait?'<span class="mini '+portrait+'"><img src="'+portrait+'.webp" alt="" loading="lazy" width="1210" height="526"></span>':'';
+ const proof=link?'<a class="proof" aria-label="View credential for '+name+'" href="'+link+'" target="_blank" rel="noopener">'+icon('link')+'View credential</a>':'';
+ const issued=date?' <span class="issued">· '+date+'</span>':'';
+ return '<article class="row"><div class="emblem">'+mini+logo+'</div><div><h3>'+name+'</h3><p class="meta">'+issuer+issued+'</p></div>'+proof+'</article>';
 }
 
 const updateBadges=listToggle('#badges',showBadges);
@@ -389,19 +391,13 @@ function paint(t){
 }
 
 // A small transparent pixel layer keeps the artwork crisp at every size.
-// Advance only on visible hero frames. Manual scene choices stop auto-rotation.
-const pixelScenes=(()=>{
- const controls=$$('.scene-buttons button'),art=$$('#pixelScene img');
+const pixelScene=(()=>{
  const layer=$('#pixelScene canvas'),g=layer.getContext('2d');
- const note=['0011111','0010001','0010001','0110011','1110111','0100010'];
- let scene=0,elapsed=0,manual=false,prev=-1;
+ const nodes=[[239,73],[262,62],[287,75],[262,101],[238,87],[262,88],[287,88],[262,75]];
+ const glints=[[103,27],[269,51],[88,46],[295,28],[110,17]];
+ let elapsed=0,prev=0;
  function dot(x,y,color,size=1){
   g.fillStyle=color;g.fillRect(Math.round(x),Math.round(y),size,size);
- }
- function sprite(rows,x,y,palette,size){
-  rows.forEach((row,i)=>[...row].forEach((n,j)=>{
-   if(n!=='0')dot(x+j*size,y+i*size,palette[Number(n)-1],size);
-  }));
  }
  function sparkle(x,y,r,c){
   for(let d=-r;d<=r;d++){
@@ -417,79 +413,31 @@ const pixelScenes=(()=>{
   g.fillStyle=halo;g.fillRect(x-r,y-r,2*r,2*r);
   g.restore();
  }
- function steam(x,y,frame){
-  for(let i=0;i<3;i++){
-   const k=(frame+i*11)%33;
-   g.globalAlpha=.5*(1-k/33);
-   const offset=Math.round(3*Math.sin(.27*k+i*2));
-   dot(x+offset,y-k,'#ffe3d7',2);dot(x+offset+1,y-k+2,'#fff3df');
-  }
-  g.globalAlpha=1;
- }
  function draw(frame){
   g.clearRect(0,0,layer.width,layer.height);
-  const role=controls[scene].dataset.scene;
   const wave=Math.round(2*Math.sin(frame*.27)),beat=frame%30;
-  const glints=[[103,27],[269,51],[88,46],[295,28],[110,17]];
   glints.forEach(([x,y],i)=>{
    const tick=(frame+11*i)%38;
    if(tick<10)sparkle(x,y,Math.min(tick,9-tick),i%2?'#ffdfa4':'#dab4ff');
   });
-  switch(role){
-   case 'study':
-    sprite(note,231,34+wave,['#eac8ff'],2);
-    steam(230,87,frame);
-    if(beat<8)sparkle(196,111,Math.min(beat,7-beat),'#fcf4ff');
-    light(71,88,30,'#ffbf60',.18+.05*wave);
-    break;
-   case 'ai':{
-    // Send small packets of light through the network.
-    const nodes=[[239,73],[262,62],[287,75],[262,101],[238,87],[262,88],[287,88],[262,75]];
-    const i=Math.floor(frame/10)%nodes.length,t=frame%10/10;
-    const [x,y]=nodes[i],[u,v]=nodes[(i+1)%nodes.length];
-    const px=x+(u-x)*t,py=y+(v-y)*t;
-    light(px,py,9,'#5defff',.65);dot(px,py,'#fff',2);
-    light(84,99,10,'#46faff',.38+.15*wave);
-    if(beat<8)sparkle(40,67,Math.min(beat,7-beat),'#98fffb');
-    break;
-   }
-   case 'cybersecurity':
-    for(let n=0;n<3;n++){
-     const x=235+4*((Math.floor(frame/3)+n)%4),y=99+n*11;
-     light(x,y,6,'#6cffec',.7);dot(x,y,'#d3fff4',2);
-    }
-    light(65,94,23,'#00ffdc',.17+.06*wave);
-    if(beat<10)sparkle(55,81,Math.min(beat,9-beat),'#bffff9');
-    break;
-  }
+  // Send small packets of light through the network.
+  const i=Math.floor(frame/10)%nodes.length,t=frame%10/10;
+  const [x,y]=nodes[i],[u,v]=nodes[(i+1)%nodes.length];
+  const px=x+(u-x)*t,py=y+(v-y)*t;
+  light(px,py,9,'#5defff',.65);dot(px,py,'#fff',2);
+  light(84,99,10,'#46faff',.38+.15*wave);
+  if(beat<8)sparkle(40,67,Math.min(beat,7-beat),'#98fffb');
  }
- function select(i){
-  scene=i;elapsed=0;prev=0;
-  art.forEach((img,j)=>{img.hidden=i!==j;controls[j].setAttribute('aria-pressed',String(i===j))});
-  draw(0);
- }
- const picker=$('.scene-buttons');
- controls.forEach((button,i)=>{
-  button.onclick=()=>{manual=true;select(i)};
-  button.onkeydown=e=>{
-   const target={ArrowRight:(i+1)%art.length,ArrowLeft:(i-1+art.length)%art.length,Home:0,End:art.length-1}[e.key];
-   if(target===undefined)return;
-   e.preventDefault();
-   controls[target].focus();
-   controls[target].click();
-  };
- });
  draw(0);
  return {advance(dt){
   elapsed+=dt;
-  if(!manual&&elapsed>=6000&&!picker.matches(':hover,:focus-within'))select((scene+1)%art.length);
   const frame=Math.floor(elapsed/85);
   if(prev!==frame){draw(frame);prev=frame}
  }};
 })();
 
 function step(t){
- if(t-last>42){paint(t);pixelScenes.advance(last?Math.min(t-last,100):0);last=t}
+ if(t-last>42){paint(t);pixelScene.advance(last?Math.min(t-last,100):0);last=t}
  frame=requestAnimationFrame(step);
 }
 function playback(){

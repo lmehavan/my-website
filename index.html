@@ -7,10 +7,10 @@
 <meta name="description" content="Explore Luka Mzhavanadze’s web development projects, IT support experience, credentials and competition results. Based in New York City.">
 <title>Luka Mzhavanadze | Web Development &amp; IT</title>
 <link rel="preload" href="nyc-night.webp" as="image">
-<link rel="preload" href="study.webp" as="image">
+<link rel="preload" href="ai.webp" as="image">
 <link rel="preload" href="luka-cutout.png" as="image">
-<link rel="stylesheet" href="portfolio-space.css?v=work2">
-<script src="portfolio.js?v=work2" defer></script>
+<link rel="stylesheet" href="portfolio-space.css?v=portrait3">
+<script src="portfolio.js?v=portrait3" defer></script>
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
@@ -29,18 +29,9 @@
  <canvas aria-hidden="true" id="stars"></canvas>
  <div class="wrap intro">
   <div class="bio">
-   <div class="day">
-    <div class="pixel-scene" id="pixelScene">
-     <img width="1210" height="526" src="study.webp" alt="Pixel art of Luka studying on his MacBook under a desk lamp." fetchpriority="high">
-     <img width="1210" height="526" src="ai.webp" alt="Pixel art of Luka reaching out to a little robot beside a glowing neural network." hidden>
-     <img width="1210" height="526" src="cybersecurity.webp" alt="Pixel art of Luka checking a server with a glowing padlock on his monitor." hidden>
-     <canvas width="340" height="148" aria-hidden="true"></canvas>
-    </div>
-    <div class="scene-buttons" role="group" aria-label="Choose a pixel scene">
-     <button type="button" aria-controls="pixelScene" aria-pressed="true" aria-label="Student" data-scene="study"><i data-icon="laptop"></i><span>Student</span></button>
-     <button type="button" aria-controls="pixelScene" aria-pressed="false" aria-label="AI" data-scene="ai"><i data-icon="bot"></i><span>AI</span></button>
-     <button type="button" aria-controls="pixelScene" aria-pressed="false" aria-label="Cybersecurity" data-scene="cybersecurity"><i data-icon="shield"></i><span>Cybersecurity</span></button>
-    </div>
+   <div class="pixel-scene" id="pixelScene">
+    <img width="1210" height="526" src="ai.webp" alt="Pixel art of Luka reaching out to a little robot beside a glowing neural network." fetchpriority="high">
+    <canvas width="340" height="148" aria-hidden="true"></canvas>
    </div>
    <h1>Luka <span>Mzhavanadze</span></h1>
    <p>I’m a Computer Science student at Arizona State University building <strong>web apps</strong> and exploring <strong>AI</strong> and <strong>cybersecurity</strong>.</p>
@@ -116,8 +107,21 @@
   <button type="button" class="more" aria-expanded="false" aria-controls="moreWork">View all experience<i data-icon="plus"></i></button>
  </div>
  <div id="education" class="timeline" hidden>
-  <article><h3><img class="org-icon" src="asu.png" alt="">Arizona State University</h3><div><h4>B.S. in Computer Science</h4><p>Ira A. Fulton Schools of Engineering.</p></div><time>In progress</time></article>
-  <article><h3><img class="org-icon" src="gca.png" alt="">Global Career Accelerator</h3><div><h4>Web Development for Everyone</h4><p>I built responsive websites and interactive JavaScript apps with REST APIs, browser storage and AI integration.</p></div><time>Aug – Dec 2026</time></article>
+  <article>
+   <div class="emblem">
+    <span class="mini student"><img src="study.webp" alt="" loading="lazy" width="1210" height="526"></span>
+    <img class="row-brand" src="asu.png" alt="">
+   </div>
+   <h3>Arizona State University</h3>
+   <div class="program"><h4>B.S. in Computer Science</h4><p>Ira A. Fulton Schools of Engineering.</p></div>
+   <time>In progress</time>
+  </article>
+  <article>
+   <div class="emblem"><img class="row-brand" src="gca.png" alt=""></div>
+   <h3>Global Career Accelerator</h3>
+   <div class="program"><h4>Web Development for Everyone</h4><p>I built responsive websites and interactive JavaScript apps with REST APIs, browser storage and AI integration.</p></div>
+   <time>Aug – Dec 2026</time>
+  </article>
  </div>
  <details id="skills"><summary>Technical skills<i data-icon="plus"></i></summary><div class="skills">
  <div><h4>Web development</h4><p>HTML, CSS, JavaScript, Bootstrap, REST APIs, Cloudflare Workers, OpenAI API, GitHub and VS Code</p></div>
