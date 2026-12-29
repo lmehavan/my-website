@@ -2,9 +2,6 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const glyph = {
  bot:'M12 7V3H9M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM3 12H1v3h2m18-3h2v3h-2M8 12v2m8-2v2m-6 3h4',
  shield:'M12 2c2 2 6 3 8 3v6q0 7-8 11-8-4-8-11V5q4 0 8-3ZM8.5 12l2.5 2.5 4.5-5',
- camera:'M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM18 10h.5',
- tray:'M2 17h20M4 20h16M3 17a9 9 0 0 1 18 0M12 8V5m-2 0h4',
- coffee:'M3 9h14v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM17 10h2a3 3 0 0 1 0 6h-2M2 22h17M6 5V2m4 3V2m4 3V2',
  laptop:'M4 17V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11M2 17h20v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM10 10l-2 2 2 2m4-4 2 2-2 2',
  expand:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
  download:'M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
@@ -74,7 +71,7 @@ const projects=[
  {
   name:'Personal Portfolio', cover:'c5', repo:'my-website',
   desc:'Explore my work against a pixel-art New York skyline.',
-  detail:'I used AI assistance to develop this GitHub Pages portfolio. Visitors can switch between seven pixel scenes, drag the ID card and ask a local guide about the projects.',
+  detail:'I used AI assistance to develop this GitHub Pages portfolio. Visitors can switch between three pixel scenes, drag the ID card and ask a local guide about the projects.',
   stack:['HTML','CSS','JavaScript'], keywords:'site skyline website pixel portfolio design built'
  },
  {
@@ -142,6 +139,16 @@ const filterProjects=(()=>{
  return filter;
 })();
 $$('[data-panel]').forEach(b=>b.onclick=()=>$$('[data-panel]').forEach(o=>{o.setAttribute('aria-pressed',o===b);$('#'+o.dataset.panel).hidden=o!==b}));
+const moreWork=$('#moreWork');
+const updateWork=listToggle('#work',expanded=>{
+ showWork(expanded);
+ // Keep the newly revealed roles or the shortened list in view on small screens.
+ (expanded?moreWork:$('#work')).scrollIntoView({block:'nearest'});
+});
+function showWork(expanded){
+ moreWork.hidden=!expanded;
+ updateWork(expanded);
+}
 const gca='Global Career Accelerator',certURL='https://www.credential.net/',coursera='https://coursera.org/verify/professional-cert/';
 const certs=[
  ['AI-Powered JavaScript Certification',gca,'Dec 2026','Web & AI',certURL+'664b284b-789c-4960-8807-376f8593cdde'],
@@ -330,7 +337,10 @@ function ask(q){
   chat.close();
   if(label==='See training and languages')$('#certifications details').open=true;
   if(url==='#education')$('[data-panel=education]').click();
-  if(url==='#experience')$('[data-panel=work]').click();
+  if(url==='#experience'){
+   $('[data-panel=work]').click();
+   showWork(true);
+  }
   if(url==='#skills')$('#skills').open=true;
   if(url==='#badges')showBadges(true);
   if(url==='#certifications'){filterCerts(label==='View Alison certificates'?'Alison':label==='View Coursera certificates'?'Coursera':'All')}
@@ -383,7 +393,6 @@ function paint(t){
 const pixelScenes=(()=>{
  const controls=$$('.scene-buttons button'),art=$$('#pixelScene img');
  const layer=$('#pixelScene canvas'),g=layer.getContext('2d');
- const heart=['01100110','12211221','13222221','12222221','01222210','00122100','00011000'];
  const note=['0011111','0010001','0010001','0110011','1110111','0100010'];
  let scene=0,elapsed=0,manual=false,prev=-1;
  function dot(x,y,color,size=1){
@@ -427,17 +436,6 @@ const pixelScenes=(()=>{
    if(tick<10)sparkle(x,y,Math.min(tick,9-tick),i%2?'#ffdfa4':'#dab4ff');
   });
   switch(role){
-   case 'barista':{
-    sprite(heart,231,30+wave,['#9f406e','#ff839d','#ffefd8'],2);
-    steam(230,74,frame);
-    if(beat<9)sparkle(60,86,Math.min(beat,8-beat),'#fff8ce');
-    dot(156,106+frame%10,'#fffde1');
-    const radius=2+(frame%14)*.46;
-    g.globalAlpha=1-(frame%14)/14;
-    for(let j=0;j<22;j++)dot(157+radius*Math.cos(j*.29),117+radius*.38*Math.sin(j*.29),'#fff1c9');
-    g.globalAlpha=1;
-    break;
-   }
    case 'study':
     sprite(note,231,34+wave,['#eac8ff'],2);
     steam(230,87,frame);
@@ -455,14 +453,6 @@ const pixelScenes=(()=>{
     if(beat<8)sparkle(40,67,Math.min(beat,7-beat),'#98fffb');
     break;
    }
-   case 'developer':
-    for(let n=0;n<3;n++){
-     const key=(Math.floor(frame/3)+n*7)%16;
-     light(120+key*5.5,128+n*2,7,'#a2eaff',.5);
-    }
-    if(frame%12<7)dot(79,90,'#b3fff6',3);
-    sprite(note,240,81+wave,['#ffd36e'],2);
-    break;
    case 'cybersecurity':
     for(let n=0;n<3;n++){
      const x=235+4*((Math.floor(frame/3)+n)%4),y=99+n*11;
@@ -470,20 +460,6 @@ const pixelScenes=(()=>{
     }
     light(65,94,23,'#00ffdc',.17+.06*wave);
     if(beat<10)sparkle(55,81,Math.min(beat,9-beat),'#bffff9');
-    break;
-   case 'photographer':{
-    const tick=frame%42;
-    if(tick<14){
-     sparkle(167,116,Math.min(tick,13-tick),'#cefff9');
-     light(167,116,17,'#cbffff',.4*Math.sin(tick*Math.PI/14));
-    }
-    light(72,125,8,'#f08afe',.25+.09*wave);
-    break;
-   }
-   case 'waiter':
-    light(219,79,17+wave,'#ffab31',.58+.07*wave);
-    if(beat<12)sparkle(78,68,Math.min(beat,11-beat),'#fff3c1');
-    sprite(heart,231,30+wave,['#ab305e','#ff6084','#ffeacf'],2);
     break;
   }
  }

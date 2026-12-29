@@ -85,7 +85,12 @@ button[aria-pressed=true],.prompts button:hover,.switch button:hover,.filters bu
 .timeline p,.skills p,.meta{margin-top:5px}
 .meta,time{font-size:.92rem}
 time{color:#bfb7d6;text-align:right}
-/* Work portraits reuse the transparent scenes from the homepage. */
+/* Work portraits and the expandable list of earlier roles. */
+#work .more{
+ margin:8px auto 0;min-height:44px;padding:0 17px;
+ border:1px solid #493663;border-radius:11px;background:#1c142b
+}
+#work .more:hover{border-color:var(--accent);background:#2b1e41}
 #work article{
  display:grid;align-items:center;gap:clamp(18px,2.2vw,36px);padding:22px 0;
  grid-template-columns:clamp(112px,10vw,144px) minmax(266px,1fr) 1.85fr 165px;
@@ -287,29 +292,22 @@ nav a.current:after{background:#b289ff;box-shadow:0 0 12px #9b65ff77}
 .pixel-scene canvas{image-rendering:pixelated;pointer-events:none}
 .pixel-scene img{animation:appear .24s steps(5)}
 @keyframes appear{from{opacity:.4}to{opacity:1}}
-/* The active role is labelled. Other roles reveal their names on hover or focus. */
-.scene-buttons{position:relative;display:flex;justify-content:space-evenly;align-items:center;margin:9px 0 17px}
+/* Keep all three scene names visible, including on touch screens. */
+.scene-buttons{display:flex;justify-content:center;gap:clamp(4px,2cqw,12px);margin:10px 0 17px}
 .scene-buttons button{
- display:inline-flex;flex:none;align-items:center;justify-content:center;gap:8px;position:relative;
- width:44px;height:42px;color:#cdc0e2;border-radius:10px;
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ min-height:44px;padding:0 13px;color:#cdc0e2;border-radius:10px;
  font-size:.87rem;font-weight:700;white-space:nowrap
 }
 .scene-buttons svg{width:21px;height:21px}
-.scene-buttons button[aria-pressed=true]{width:auto;padding:0 13px;color:#ffda96;background:#f0bb6817;box-shadow:inset 0 0 0 1px #f0bb6866}
-.scene-buttons button[aria-pressed=false] span{display:none}
 .scene-buttons button:hover,.scene-buttons button:focus-visible{color:#fff;background:#3e2a53}
-.scene-buttons button[aria-pressed=false]:is(:hover,:focus-visible) span{
- display:block;position:absolute;bottom:calc(100% + 6px);padding:5px 10px;
- color:#fff;background:#211530;border:1px solid #876399;border-radius:7px;
- box-shadow:0 2px 9px #0006;font-size:.8rem;pointer-events:none
+.scene-buttons button[aria-pressed=true]{color:#ffda96;background:#f0bb6817;box-shadow:inset 0 0 0 1px #f0bb6866}
+@container (max-width:370px){
+ .scene-buttons button{padding:0 8px;font-size:.81rem;gap:5px}
+ .scene-buttons svg{width:19px;height:19px}
 }
-.scene-buttons button:nth-last-child(-n+2)[aria-pressed=false] span{right:0}
-.scene-buttons button:first-child[aria-pressed=false] span{left:0}
-@container (max-width:426px){
- .scene-buttons{margin:7px 0 14px;padding-bottom:23px;justify-content:space-between}
- .scene-buttons button,.scene-buttons button[aria-pressed=true]{padding:0;width:min(14.2%,42px);height:40px}
- .scene-buttons button[aria-pressed=true]{position:static}
- .scene-buttons button[aria-pressed=true] span{position:absolute;bottom:-1px;left:0;width:100%;text-align:center;pointer-events:none}
+@container (max-width:310px){
+ .scene-buttons button{flex:1;flex-direction:column;gap:3px;padding:5px;font-size:.78rem}
 }
 h1{width:max-content;font-size:min(4.25vw,3.65rem);line-height:1.08;letter-spacing:-.055em;word-spacing:.05em;margin:0 0 16px}
 @media(min-width:681px) and (max-width:980px){
